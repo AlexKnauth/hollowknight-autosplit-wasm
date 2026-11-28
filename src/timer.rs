@@ -227,9 +227,14 @@ impl Timer {
             }
             SplitterAction::Split => {
                 if self.i == 0 {
-                    asr::timer::reset();
-                    asr::timer::start();
+                    if self.state != TimerState::NotRunning {
+                        asr::timer::reset();
+                        if asr::timer::state() != TimerState::NotRunning {
+                            asr::print_message("warning: reset is a little bit more asynchronous, that could delay it to reset right after the start");
+                        }
+                    }
                     r.reset();
+                    asr::timer::start();
                     self.state = TimerState::Running;
                     // InitializeGameTime
                     if asr::timer::state() == TimerState::Running {
