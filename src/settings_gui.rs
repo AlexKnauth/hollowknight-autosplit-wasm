@@ -63,12 +63,12 @@ impl StoreGui for SettingsGui {
         if self.import.changed() {
             asr::print_message(&format!("import {}", self.import.current.path));
             if let Some(settings_map) = asr_settings_from_file(&self.import.current.path) {
-                let timing_method_args = <TimingMethod as Widget>::Args::default();
+                // <TimingMethod as Widget>::Args::default() = ()
                 self.timing_method
-                    .update_from(&settings_map, "timing_method", timing_method_args);
-                let hit_counter_args = <HitsMethod as Widget>::Args::default();
+                    .update_from(&settings_map, "timing_method", ());
+                // <HitsMethod as Widget>::Args::default() = ()
                 self.hit_counter
-                    .update_from(&settings_map, "hit_counter", hit_counter_args);
+                    .update_from(&settings_map, "hit_counter", ());
                 let mut splits_args = UglyListArgs::default();
                 splits_args.set_heading_level(1);
                 self.splits
