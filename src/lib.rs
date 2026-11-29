@@ -100,7 +100,7 @@ async fn main() {
     asr::print_message(&format!("splits: {:?}", state.splits));
 
     loop {
-        let process = wait_attach_hollow_knight(&mut *gui, &mut state).await;
+        let process = wait_attach_hollow_knight(&mut gui, &mut state).await;
         process
             .until_closes(async {
                 // TODO: Load some initial information from the process.
@@ -226,14 +226,14 @@ async fn tick_action(
 ) {
     state.timer.update(&mut state.load_remover);
 
-    let trans_now = scene_store.transition_now(&process, scene_manager, &game_manager_finder);
+    let trans_now = scene_store.transition_now(process, scene_manager, game_manager_finder);
     loop {
         let Some(s) = state.splits.get(state.timer.i()) else {
             break;
         };
         let a = splits::splits(
             s,
-            &process,
+            process,
             game_manager_finder,
             trans_now,
             scene_store,
@@ -256,7 +256,7 @@ async fn tick_action(
                 if state.timer.is_auto_reset_safe() {
                     let a0 = splits::splits(
                         &state.splits[0],
-                        &process,
+                        process,
                         game_manager_finder,
                         trans_now,
                         scene_store,

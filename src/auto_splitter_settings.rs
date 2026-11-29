@@ -204,7 +204,7 @@ fn maybe_asr_settings_map_merge(
     keys.extend(new.keys());
     for key in keys {
         if let Some(new_v) = new.get(&key) {
-            om.insert(&key, &maybe_asr_settings_value_merge(om.get(&key), &new_v));
+            om.insert(&key, maybe_asr_settings_value_merge(om.get(&key), &new_v));
         }
     }
     om
@@ -251,14 +251,14 @@ fn maybe_asr_settings_list_merge(
         // same length, merge elements
         let ml = asr::settings::List::new();
         for (i, ne) in new.iter().enumerate() {
-            ml.push(&maybe_asr_settings_value_merge(ol.get(i as u64), &ne));
+            ml.push(maybe_asr_settings_value_merge(ol.get(i as u64), &ne));
         }
         ml
     } else {
         // different length, replace the whole thing
         let ml = asr::settings::List::new();
         for ne in new.iter() {
-            ml.push(&maybe_asr_settings_value_merge(None, &ne));
+            ml.push(maybe_asr_settings_value_merge(None, &ne));
         }
         ml
     }
