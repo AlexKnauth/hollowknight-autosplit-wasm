@@ -49,21 +49,11 @@ fn asr_list_from_iter(items: impl IntoIterator<Item = impl AsValue>) -> asr::set
     l
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Default)]
 struct XMLSettings<'a> {
     name: Option<String>,
     children: Vec<Node<'a, 'a>>,
     list_items: Vec<(String, String)>,
-}
-
-impl<'a> Default for XMLSettings<'a> {
-    fn default() -> Self {
-        XMLSettings {
-            name: None,
-            children: vec![],
-            list_items: Vec::new(),
-        }
-    }
 }
 
 impl<'a> XMLSettings<'a> {
