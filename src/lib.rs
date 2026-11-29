@@ -227,10 +227,7 @@ async fn tick_action(
     state.timer.update(&mut state.load_remover);
 
     let trans_now = scene_store.transition_now(process, scene_manager, game_manager_finder);
-    loop {
-        let Some(s) = state.splits.get(state.timer.i()) else {
-            break;
-        };
+    while let Some(s) = state.splits.get(state.timer.i()) {
         let a = splits::splits(
             s,
             process,
