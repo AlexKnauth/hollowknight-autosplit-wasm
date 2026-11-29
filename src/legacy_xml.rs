@@ -69,7 +69,7 @@ impl<'a> Default for XMLSettings<'a> {
 impl<'a> XMLSettings<'a> {
     fn from_xml_nodes(children: Vec<Node<'a, 'a>>, list_items: &[(&str, &str)]) -> Self {
         let list_items = list_items
-            .into_iter()
+            .iter()
             .map(|(l, i)| (l.to_string(), i.to_string()))
             .collect();
         XMLSettings {
