@@ -160,11 +160,9 @@ fn splits_from_settings(s: &XMLSettings) -> Option<Vec<Split>> {
             result.push(Split::EndingSplit);
         }
         Some(result)
-    } else if let Some(splits) = maybe_splits {
-        // Splits files from after version 4 of mayonnaisical/LiveSplit.HollowKnight
-        Some(splits_from_settings_split_list(&splits))
     } else {
-        None
+        // Splits files from after version 4 of mayonnaisical/LiveSplit.HollowKnight
+        maybe_splits.map(|splits| splits_from_settings_split_list(&splits))
     }
 }
 
