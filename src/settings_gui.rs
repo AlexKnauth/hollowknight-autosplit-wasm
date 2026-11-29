@@ -98,11 +98,7 @@ impl SettingsGui {
         self.hit_counter
     }
     pub fn get_splits(&self) -> Vec<Split> {
-        self.splits
-            .get_list()
-            .into_iter()
-            .cloned()
-            .collect()
+        self.splits.get_list().into_iter().cloned().collect()
     }
 
     pub async fn wait_load_merge_register() -> SettingsGui {

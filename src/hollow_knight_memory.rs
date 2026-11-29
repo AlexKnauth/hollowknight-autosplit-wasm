@@ -5429,16 +5429,10 @@ impl PlayerDataStore {
 
     pub fn sly_shop_finished(&mut self, p: &Process, g: &GameManagerFinder) -> bool {
         if !g.is_game_state_non_menu(p) {
-            return *self
-                .map_bool
-                .get("sly_shop_finished")
-                .unwrap_or(&false);
+            return *self.map_bool.get("sly_shop_finished").unwrap_or(&false);
         };
         let Some(b) = g.sly_shop_finished(p) else {
-            return *self
-                .map_bool
-                .get("sly_shop_finished")
-                .unwrap_or(&false);
+            return *self.map_bool.get("sly_shop_finished").unwrap_or(&false);
         };
         self.map_bool.insert("sly_shop_finished", b);
         b
@@ -5546,16 +5540,10 @@ impl PlayerDataStore {
 
     pub fn grub_waterways_isma(&mut self, p: &Process, g: &GameManagerFinder) -> bool {
         if !g.is_game_state_non_menu(p) {
-            return *self
-                .map_bool
-                .get("grub_waterways_isma")
-                .unwrap_or(&false);
+            return *self.map_bool.get("grub_waterways_isma").unwrap_or(&false);
         };
         let Some(b) = g.grub_waterways_isma(p) else {
-            return *self
-                .map_bool
-                .get("grub_waterways_isma")
-                .unwrap_or(&false);
+            return *self.map_bool.get("grub_waterways_isma").unwrap_or(&false);
         };
         self.map_bool.insert("grub_waterways_isma", b);
         b
