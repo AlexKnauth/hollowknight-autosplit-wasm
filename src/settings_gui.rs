@@ -101,7 +101,7 @@ impl SettingsGui {
         self.splits
             .get_list()
             .into_iter()
-            .map(|rb| rb.clone())
+            .cloned()
             .collect()
     }
 
